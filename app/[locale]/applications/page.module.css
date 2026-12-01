@@ -1,0 +1,389 @@
+.page {
+  color: var(--color-ink);
+  position: relative;
+  margin-bottom: calc(-1 * var(--section-space));
+}
+
+.heroStage {
+  background: #07152d;
+}
+
+.heroOverlay {
+  background:
+    linear-gradient(90deg, rgba(4, 12, 25, 0.72) 0%, rgba(4, 12, 25, 0.62) 40%, rgba(4, 12, 25, 0.58) 100%),
+    linear-gradient(180deg, rgba(4, 12, 25, 0.26) 0%, rgba(4, 12, 25, 0.42) 100%);
+}
+
+.heroSurface {
+  min-height: clamp(480px, 62vh, 660px);
+  padding-block: clamp(42px, 6vw, 68px);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.heroSurface::before,
+.heroSurface::after {
+  display: none;
+}
+
+.heroTitle {
+  max-width: 15ch;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.section {
+  padding-top: 0;
+  scroll-margin-top: 112px;
+}
+
+.sectionHeading {
+  max-width: 800px;
+}
+
+.sectionHeadingCentered {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.approachHeading {
+  max-width: 760px;
+  margin-left: clamp(0px, 1.6vw, 18px);
+}
+
+.stageEyebrow {
+  color: rgba(218, 228, 244, 0.78);
+}
+
+.stageTitle {
+  color: #ffffff !important;
+  text-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+.stageDescription {
+  color: #ffffff !important;
+  text-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.applicationsStage,
+.supplyStage {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.applicationsOverlay {
+  background:
+    linear-gradient(180deg, rgba(7, 18, 38, 0.64) 0%, rgba(7, 18, 38, 0.58) 100%),
+    linear-gradient(90deg, rgba(7, 18, 38, 0.36) 0%, rgba(7, 18, 38, 0.26) 100%);
+}
+
+.applicationsStageContent {
+  display: grid;
+  gap: clamp(28px, 4vw, 38px);
+  padding: clamp(28px, 4vw, 44px) 0;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cementCardSlot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.cementCard {
+  width: min(100%, calc((100% - 22px) / 2));
+  min-height: clamp(380px, 28vw, 430px);
+}
+
+.cementCardButton {
+  align-self: flex-start;
+}
+
+.supplyStage {
+  background: #08162e;
+  min-height: 100vh;
+  padding-bottom: var(--section-space);
+}
+
+.supplyOverlay {
+  background:
+    linear-gradient(180deg, rgba(6, 16, 34, 0.68) 0%, rgba(6, 16, 34, 0.62) 100%),
+    linear-gradient(90deg, rgba(6, 16, 34, 0.3) 0%, rgba(6, 16, 34, 0.24) 100%);
+}
+
+.supplyStageContent {
+  padding: clamp(28px, 4vw, 44px) 0;
+}
+
+.supplyBlock {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+  gap: clamp(22px, 3vw, 34px);
+  padding: clamp(28px, 4vw, 44px);
+  z-index: 1;
+}
+
+.supplyMain {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.supplyHeading {
+  max-width: 760px;
+}
+
+.supplyTitle {
+  font-size: clamp(34px, 4.2vw, 50px);
+}
+
+.supplyDescription {
+  max-width: 60ch;
+}
+
+.supplyIntro,
+.supplyClosing {
+  margin: 0;
+  color: rgba(244, 247, 251, 0.88);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.86;
+}
+
+.supplyAside {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: clamp(24px, 3vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: calc(var(--radius-card) + 2px);
+  background: linear-gradient(145deg, rgba(8, 19, 39, 0.54) 0%, rgba(11, 27, 61, 0.4) 54%, rgba(20, 49, 93, 0.26) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 48px rgba(4, 12, 25, 0.18);
+  backdrop-filter: blur(20px);
+}
+
+.supplyLead {
+  margin: 0;
+  color: rgba(244, 247, 251, 0.84);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.supplyList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.supplyItem {
+  position: relative;
+  padding-left: 18px;
+  color: #ffffff;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.supplyItem::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff 0%, #d7e4f5 100%);
+}
+
+.supplyClosing {
+  color: rgba(244, 247, 251, 0.78);
+}
+
+.supplyCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-height);
+  width: fit-content;
+  margin-top: var(--space-2);
+  padding: 0 var(--button-padding-x);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ffffff 0%, #ebf2fa 100%);
+  color: var(--color-navy-950);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 18px 36px rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.supplyCta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 24px 44px rgba(255, 255, 255, 0.16);
+}
+
+.applicationCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 253, 0.9) 100%);
+  box-shadow: 0 24px 54px rgba(4, 12, 25, 0.2);
+  backdrop-filter: blur(16px);
+  transition:
+    transform 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.applicationCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(11, 27, 61, 0.92), rgba(11, 27, 61, 0));
+}
+
+.applicationCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 30px 60px rgba(4, 12, 25, 0.24);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(22px, 1.9vw, 24px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.cardDescription {
+  margin: 14px 0 0;
+  color: var(--color-muted);
+  line-height: 1.78;
+}
+
+.featureList {
+  margin: auto 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line-soft);
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.featureItem {
+  position: relative;
+  padding-left: 18px;
+  color: var(--color-ink-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.featureItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-700) 100%);
+}
+
+@media (max-width: 1024px) {
+  .heroTitle {
+    max-width: none;
+  }
+
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cementCard {
+    width: min(100%, 560px);
+    min-height: 400px;
+  }
+
+  .supplyBlock {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    margin-bottom: calc(-1 * var(--section-space-tight));
+  }
+
+  .section {
+    padding-top: 0;
+  }
+
+  .applicationsStage,
+  .supplyStage {
+    border-radius: 0;
+  }
+
+  .applicationsStageContent,
+  .supplyStageContent {
+    padding: 24px 0;
+  }
+
+  .supplyStage {
+    padding-bottom: var(--section-space-tight);
+  }
+
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cementCard {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .supplyBlock {
+    gap: 20px;
+  }
+
+  .supplyAside {
+    padding: 22px;
+    border-radius: calc(var(--radius-card) - 6px);
+  }
+
+  .supplyCta {
+    width: 100%;
+  }
+
+  .approachHeading {
+    margin-left: 0;
+  }
+}
