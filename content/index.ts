@@ -1,4 +1,5 @@
 import type { Locale } from "../lib/i18n";
+import { isMediaMenuEnabled } from "../lib/site";
 import { companyInfo } from "./company";
 import { applicationsPageContent as enApplicationsPageContent } from "./en/applications";
 import { aboutPageContent as enAboutPageContent } from "./en/about";
@@ -90,7 +91,19 @@ const sustainabilityContentMap = {
 };
 
 export function getSiteContent(locale: Locale) {
-  return siteContentMap[locale];
+  const siteContent = siteContentMap[locale];
+
+  if (isMediaMenuEnabled) {
+    return siteContent;
+  }
+
+  return {
+    ...siteContent,
+    navigation: {
+      ...siteContent.navigation,
+      primary: siteContent.navigation.primary.filter((item) => item.path !== "media"),
+    },
+  };
 }
 
 export function getHomePageContent(locale: Locale) {

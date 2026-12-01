@@ -1,5 +1,8 @@
 import type { Locale } from "./i18n";
 
+/** Temporary: hide Media from menus and block /media routes. Flip to true to restore. */
+export const isMediaMenuEnabled = false;
+
 function normalizePath(path: string) {
   return path.replace(/^\/+|\/+$/g, "");
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { HomeHeroSlider } from "../../../components/site/HomeHeroSlider";
 import { MediaGallerySection } from "../../../components/site/MediaGallerySection";
@@ -12,6 +13,7 @@ import {
   locales,
   type Locale,
 } from "../../../lib/i18n";
+import { isMediaMenuEnabled } from "../../../lib/site";
 import styles from "./page.module.css";
 
 type MediaPageProps = {
@@ -23,6 +25,10 @@ type MediaPageProps = {
 export async function generateMetadata({
   params,
 }: MediaPageProps): Promise<Metadata> {
+  if (!isMediaMenuEnabled) {
+    return {};
+  }
+
   const { locale } = await params;
   const safeLocale: Locale = isSupportedLocale(locale) ? locale : defaultLocale;
   const pageContent = getMediaPageContent(safeLocale);
@@ -38,6 +44,10 @@ export function generateStaticParams() {
 }
 
 export default async function MediaPage({ params }: MediaPageProps) {
+  if (!isMediaMenuEnabled) {
+    notFound();
+  }
+
   const { locale } = await params;
   const safeLocale: Locale = isSupportedLocale(locale) ? locale : defaultLocale;
   const pageContent = getMediaPageContent(safeLocale);
